@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="slurp" content="noindex, nofollow">
+    <meta name="description" content="Error 404 - Page Not Found">
+    <title>404 Not Found</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- PDF libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body style="user-select: none;">
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">◆</div>
+                <div class="logo-text"><span>Prueba DISC</span></div>
+            </div>
+            <nav class="nav-tabs" id="main-nav">
+                <button class="nav-btn active" data-section="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Inicio</span>
+                </button>
+                <button class="nav-btn" data-section="quiz">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-label">Realizar Prueba</span>
+                </button>
+                <button class="nav-btn" data-section="pdf">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Cargar PDF</span>
+                </button>
+                <button class="nav-btn" data-section="results">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Resultados</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ===== HOME SECTION ===== -->
+        <section class="section active" id="section-home">
+            <div class="hero">
+                <div class="hero-badge animate-on-load">✦ Evaluación de Personalidad</div>
+                <h1 class="animate-on-load">
+                    Descubre tu perfil<br>
+                    <span class="gradient-text">DISC de personalidad</span>
+                </h1>
+                <p class="hero-subtitle animate-on-load">
+                    Comprende tu estilo de comportamiento a través de las 4 dimensiones DISC:
+                    <strong style="color: var(--color-d)">Dominancia</strong>,
+                    <strong style="color: var(--color-i)">Influencia</strong>,
+                    <strong style="color: var(--color-s)">Estabilidad</strong> y
+                    <strong style="color: var(--color-c)">Cumplimiento</strong>.
+                </p>
+                <div class="hero-actions animate-on-load">
+                    <button class="btn btn-primary" data-section="quiz">
+                        📝 Iniciar Prueba
+                    </button>
+                    <button class="btn btn-secondary" id="btn-download-tpl">
+                        📥 Descargar Formulario PDF
+                    </button>
+                    <button class="btn btn-secondary" data-section="pdf">
+                        📄 Cargar Resultados PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="disc-features">
+                <div class="feature-card animate-on-load" style="--card-accent: var(--color-d)">
+                    <div class="feature-icon">🔥</div>
+                    <h3 style="color: var(--color-d)">Dominancia (D)</h3>
+                    <p>Personas orientadas a resultados, directas y decididas. Les gustan los desafíos y la acción.</p>
+                </div>
+                <div class="feature-card animate-on-load" style="--card-accent: var(--color-i)">
+                    <div class="feature-icon">⭐</div>
+                    <h3 style="color: var(--color-i)">Influencia (I)</h3>
+                    <p>Personas sociables, entusiastas y optimistas. Disfrutan interactuar y motivar a otros.</p>
+                </div>
+                <div class="feature-card animate-on-load" style="--card-accent: var(--color-s)">
+                    <div class="feature-icon">🌿</div>
+                    <h3 style="color: var(--color-s)">Estabilidad (S)</h3>
+                    <p>Personas pacientes, leales y confiables. Valoran la estabilidad y la armonía del equipo.</p>
+                </div>
+                <div class="feature-card animate-on-load" style="--card-accent: var(--color-c)">
+                    <div class="feature-icon">🎯</div>
+                    <h3 style="color: var(--color-c)">Cumplimiento (C)</h3>
+                    <p>Personas analíticas, precisas y orientadas a la calidad. Valoran los estándares altos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== QUIZ SECTION ===== -->
+        <section class="section" id="section-quiz">
+            <div class="quiz-header">
+                <h2>📝 Cuestionario DISC</h2>
+                <div class="user-name-input">
+                    <label for="user-name">Tu nombre:</label>
+                    <input type="text" id="user-name" placeholder="Escribe tu nombre" autocomplete="name">
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="question-counter">Grupo 1 de 20</span>
+                    <span id="progress-text">0/20 completados</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <!-- Dynamically rendered by app.js -->
+            </div>
+
+            <div class="quiz-nav">
+                <button class="btn btn-secondary" id="btn-prev" disabled>
+                    ← Anterior
+                </button>
+                <button class="btn btn-primary" id="btn-next">
+                    Siguiente →
+                </button>
+                <button class="btn btn-primary" id="btn-finish"
+                    style="display: none; background: linear-gradient(135deg, #10B981, #059669);">
+                    ✅ Finalizar y Ver Resultados
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== PDF UPLOAD SECTION ===== -->
+        <section class="section" id="section-pdf">
+            <div class="pdf-section">
+                <h2>📄 Cargar Resultados desde PDF</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                    Sube un archivo PDF con los resultados de una prueba DISC para visualizarlos.
+                </p>
+
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-icon">📤</div>
+                    <h3>Arrastra tu PDF aquí</h3>
+                    <p>o haz clic para seleccionar un archivo</p>
+                </div>
+                <input type="file" id="pdf-input" accept=".pdf">
+
+                <div id="pdf-status"></div>
+                <div id="pdf-content"></div>
+            </div>
+        </section>
+
+        <!-- ===== RESULTS SECTION ===== -->
+        <section class="section" id="section-results">
+            <div class="results-section">
+                <h2>📊 Resultados de tu Perfil DISC</h2>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="btn-print">
+                        🖨️ Imprimir Informe
+                    </button>
+                    <button class="btn btn-primary" id="btn-copy-word" style="background: linear-gradient(135deg, #2b579a, #1e3a63);">
+                        📋 Copiar para Word
+                    </button>
+                    <button class="btn btn-secondary" id="btn-restart">
+                        🔄 Nueva Prueba
+                    </button>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards" id="summary-cards">
+                    <!-- Dynamically rendered -->
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="chart-bars"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-radar"></canvas>
+                    </div>
+                </div>
+
+                <!-- Full Report -->
+                <div class="report-wrapper">
+                    <div id="report-content">
+                        <!-- Generated by report.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts (order matters) -->
+    <script src="js/questions.js"></script>
+    <script src="js/cleaver-data.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/pdf-reader.js"></script>
+    <script src="js/pdf-generator.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

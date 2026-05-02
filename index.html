@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
+    <title>404 Not Found</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <style>
+        :root {
+            --bg-primary: #0F172A;
+            --accent-purple: #8B5CF6;
+            --text-secondary: #94A3B8;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        #launcher-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: white;
+            text-align: center;
+        }
+
+        .lock-screen {
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .icon { font-size: 50px; margin-bottom: 20px; }
+        h2 { margin-bottom: 10px; font-size: 24px; }
+        p { color: var(--text-secondary); margin-bottom: 30px; font-size: 15px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2);
+            color: white;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent-purple);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        iframe {
+            display: none;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .fade-out { opacity: 0; transition: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <div id="launcher-container">
+        <div class="lock-screen" id="lock-screen">
+            <div class="icon">🔒</div>
+            <h2>Acceso Restringido</h2>
+            <p>Se requiere una llave de autorización para acceder a este recurso.</p>
+            <input type="password" id="pass" placeholder="Ingrese su llave...">
+            <button id="enter-btn">Acceder</button>
+            <p id="error" style="color: #EF4444; margin-top: 15px; display: none;">Llave incorrecta</p>
+        </div>
+    </div>
+
+    <iframe id="app-frame" src=""></iframe>
+
+    <script>
+        const TOKEN = 'acceso-disc';
+        const SESSION_KEY = 'disc_auth_active';
+        const APP_URL = 'evaluation-core.html';
+
+        const lockScreen = document.getElementById('lock-screen');
+        const appFrame = document.getElementById('app-frame');
+        const passInput = document.getElementById('pass');
+        const enterBtn = document.getElementById('enter-btn');
+        const errorMsg = document.getElementById('error');
+
+        function launchApp() {
+            sessionStorage.setItem(SESSION_KEY, 'true');
+            document.title = "Prueba DISC";
+            
+            // Mask the URL immediately
+            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+
+            lockScreen.classList.add('fade-out');
+            setTimeout(() => {
+                document.getElementById('launcher-container').style.display = 'none';
+                appFrame.src = APP_URL;
+                appFrame.style.display = 'block';
+            }, 500);
+        }
+
+        // Check URL Token
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('token') === TOKEN) {
+            launchApp();
+        } else if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+            launchApp();
+        }
+
+        enterBtn.onclick = () => {
+            if (passInput.value === TOKEN) {
+                launchApp();
+            } else {
+                errorMsg.style.display = 'block';
+                passInput.value = '';
+            }
+        };
+
+        passInput.onkeypress = (e) => { if(e.key === 'Enter') enterBtn.onclick(); };
+
+        // Register PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+
+        // Extra protection for the launcher
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'c')) || e.key === 'F12') e.preventDefault();
+        });
+    </script>
+</body>
+</html>

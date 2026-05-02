@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" rx="120" fill="#0F172A"/>
+  
+  <!-- DISC Quadrants -->
+  <!-- D - Dominancia (Red) -->
+  <path d="M256 256 L256 80 A176 176 0 0 0 80 256 Z" fill="#EF4444" opacity="0.9"/>
+  <!-- I - Influencia (Yellow) -->
+  <path d="M256 256 L432 256 A176 176 0 0 0 256 80 Z" fill="#F59E0B" opacity="0.9"/>
+  <!-- S - Estabilidad (Green) -->
+  <path d="M256 256 L256 432 A176 176 0 0 0 432 256 Z" fill="#10B981" opacity="0.9"/>
+  <!-- C - Cumplimiento (Blue) -->
+  <path d="M256 256 L80 256 A176 176 0 0 0 256 432 Z" fill="#3B82F6" opacity="0.9"/>
+
+  <!-- Central Diamond Shadow -->
+  <path d="M256 160 L352 256 L256 352 L160 256 Z" fill="black" opacity="0.2"/>
+  
+  <!-- Central Diamond Symbol -->
+  <path d="M256 150 L362 256 L256 362 L150 256 Z" fill="white" opacity="0.1" stroke="white" stroke-width="2"/>
+  <circle cx="256" cy="256" r="30" fill="white" opacity="0.8"/>
+  
+  <!-- Inner Glow -->
+  <circle cx="256" cy="256" r="200" stroke="white" stroke-width="2" fill="none" opacity="0.05"/>
+</svg>
